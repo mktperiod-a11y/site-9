@@ -123,3 +123,17 @@ for(const x of rows){
  }
 }
 console.log('혜택 데이터 연결·종료 처리·확인 상태 검사 통과');
+
+const {topSignups}=require('./harbor-benefits.cjs');
+const leaders=topSignups(benefits,rows,'2026-11-30');
+assert.equal(leaders.length,3);
+assert(leaders.every((x,i)=>!i||leaders[i-1].amount>=x.amount));
+assert.equal(new Set(leaders.map(x=>x.id)).size,3);
+const featured=environmentHome.match(/<section class="hb-panel hb-featured">([^]*?)<\/section>/)[1];
+assert.equal((featured.match(/class="hb-featured-item"/g)||[]).length,3);
+for(const x of leaders)assert(featured.includes(x.name)&&featured.includes(x.benefit.text));
+const selection={services:{a:[{kind:'join',text:'100원 체험',status:'needs-check'}],
+ b:[{kind:'join',text:'가입 9,000P',status:'ended'}],
+ c:[{kind:'join',text:'가입 2,000P',status:'needs-check'}]}};
+assert.deepEqual(topSignups(selection,[{id:'a'},{id:'b'},{id:'c'}],'2026-11-30').map(x=>x.id),['c']);
+console.log('가입 포인트 상위 3곳 및 제외 조건 검사 통과');

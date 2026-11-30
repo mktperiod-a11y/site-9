@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypt
 const {rank}=require('./harbor-rank.cjs');
 const data=JSON.parse(fs.readFileSync('data/webhards.json','utf8'));
 const benefitsData=JSON.parse(fs.readFileSync('data/benefits.json','utf8'));
-const {entries:benefitEntries}=require('./harbor-benefits.cjs');
+const {entries:benefitEntries,topSignups}=require('./harbor-benefits.cjs');
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 const environments=JSON.parse(fs.readFileSync('data/environments.json','utf8'));
 const rows=rank(data),base=(process.env.SITE_URL||'https://site-url.invalid').replace(/\/$/,'');
@@ -144,13 +144,14 @@ page('',title,hero('P2P사이트·웹하드 순위','이용 조건은 꼼꼼하�
 `<div class="hb-grid"><div><section class="hb-section"><div class="hb-topline"><h2>웹하드 TOP 10</h2>
 <span>전체 ${rows.length}곳 비교</span></div>${rows.map(card).join('')}</section>${chart}${comparison}${benefitsTable}${signupGuide}
 <section class="hb-panel"><h2>자주 묻는 질문</h2>${faqs(faq)}</section></div><aside>
-<section class="hb-panel hb-featured"><span class="hb-eyebrow">추천 서비스</span><h3>먼저 살펴볼 서비스</h3>
-<p class="hb-sub">온디스크와 케이디스크의<br>이용 환경과 앱 정보를 확인하세요.</p>
-${['ondisk','kdisk'].map(id=>rows.find(x=>x.id===id)).map(x=>`<div class="hb-featured-item">
-<a class="hb-sideitem" href="${href('webhard/'+x.id+'/')}">${x.name}<small>
-앱 평점 <strong class="hb-featured-rating">★ ${rating(x.metrics.rating)}</strong> · 5점 기준</small></a>
-${go(x)}</div>`).join('')}
-<p class="hb-date">운영자가 선정한 추천 서비스입니다.<br>앱 지수 순위와는 별개입니다.</p>
+<section class="hb-panel hb-featured"><span class="hb-eyebrow">가입 혜택 비교</span><h3>가입 혜택이 큰 서비스</h3>
+<p class="hb-sub">등록된 가입 포인트 숫자 기준 상위 3곳입니다.</p>
+${topSignups(benefitsData,rows,today).map(x=>`<div class="hb-featured-item">
+<a class="hb-sideitem" href="${href('webhard/'+x.id+'/')}">${esc(x.name)}<small>
+<strong class="hb-featured-rating">${esc(x.benefit.text)}</strong></small></a>
+<p class="hb-date">${benefitLabel(x.benefit)}</p>${go(x)}</div>`).join('')}
+<p class="hb-date">포인트 단위·사용 범위가 달라 실제 가치 순위와는 다릅니다.
+동일 숫자는 현재 목록 순서로 표시합니다. 지급 조건은 공식 사이트에서 확인하세요.</p>
 </section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">신규가입 이벤트의 지급 조건과<br>포인트 사용 범위를 확인하세요.</p>
 <a class="hb-button" href="${href('#benefits')}">신규가입 이벤트 확인</a></section>
 <p class="hb-note">${metricNote} 다운로드는 공개 구간의 하한값을 사용합니다.</p>
