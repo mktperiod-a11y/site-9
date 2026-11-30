@@ -111,11 +111,13 @@ page('',title,hero('P2P사이트·웹하드 순위','이용 조건은 꼼꼼하�
 `<div class="hb-grid"><div><section class="hb-section"><div class="hb-topline"><h2>웹하드 TOP 10</h2>
 <span>전체 ${rows.length}곳 비교</span></div>${rows.map(card).join('')}</section>${chart}${comparison}
 <section class="hb-panel"><h2>자주 묻는 질문</h2>${faqs(faq)}</section></div><aside>
-<section class="hb-panel"><span class="hb-eyebrow">MAC GUIDE</span><h3>맥에서 파일을 받으려면</h3>
-<p class="hb-sub">공식 맥 전용 프로그램을 안내하는 서비스입니다.</p>
-${rows.filter(x=>envFor(x).macStatus==='program').map(x=>`<a class="hb-sideitem"
-href="${href('webhard/'+x.id+'/')}">${x.name}<small>Mac 다운로드 · 전용 프로그램 설치</small></a>`).join('')}
-<p class="hb-date">웹만으로 다운로드되는 방식은 아닙니다.<br>공식 안내 확인 ${environments.checkedAt}</p>
+<section class="hb-panel hb-featured"><span class="hb-eyebrow">추천 서비스</span><h3>먼저 살펴볼 서비스</h3>
+<p class="hb-sub">온디스크와 케이디스크의<br>이용 환경과 앱 정보를 확인하세요.</p>
+${['ondisk','kdisk'].map(id=>rows.find(x=>x.id===id)).map(x=>`<div class="hb-featured-item">
+<a class="hb-sideitem" href="${href('webhard/'+x.id+'/')}">${x.name}<small>
+앱 평점 <strong class="hb-featured-rating">★ ${rating(x.metrics.rating)}</strong> · 5점 기준</small></a>
+${go(x)}</div>`).join('')}
+<p class="hb-date">운영자가 선정한 추천 서비스입니다.<br>앱 지수 순위와는 별개입니다.</p>
 </section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">결제 전 확인할<br>요금과 콘텐츠 이용 조건</p>
 <a class="hb-button" href="${href('criteria.html')}">이용 전 체크리스트 →</a></section>
 <p class="hb-note">${metricNote} 다운로드는 공개 구간의 하한값을 사용합니다.</p>

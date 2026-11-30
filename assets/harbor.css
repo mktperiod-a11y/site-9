@@ -327,3 +327,6 @@ background:#f0f3f8;color:#46536a}
 .hb-card-action .hb-rating strong{font-size:19px}.hb-card-action .hb-button{flex:1;min-width:87px}
 .hb-environments{gap:4px;margin:0}.hb-env{font-size:11px;padding:2px 4px}
 .hb-card{min-height:130px}.hb-card>.hb-number{align-self:start;padding-top:12px}}
+
+.hb-featured-item{padding:0 0 16px}.hb-featured-item .hb-sideitem{padding:14px 0 10px}
+.hb-featured-rating{color:#805000;font-weight:700}.hb-featured>.hb-date{line-height:1.7;margin-bottom:0}
