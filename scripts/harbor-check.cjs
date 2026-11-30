@@ -131,7 +131,7 @@ assert(leaders.every((x,i)=>!i||leaders[i-1].amount>=x.amount));
 assert.equal(new Set(leaders.map(x=>x.id)).size,3);
 const featured=environmentHome.match(/<section class="hb-panel hb-featured">([^]*?)<\/section>/)[1];
 assert.equal((featured.match(/class="hb-featured-item"/g)||[]).length,3);
-for(const x of leaders)assert(featured.includes(x.name)&&featured.includes(x.benefit.text));
+for(const x of leaders)assert(featured.includes(x.name)&&featured.includes(x.benefit.text.replace(/^가입\s*/,'')));
 const selection={services:{a:[{kind:'join',text:'100원 체험',status:'needs-check'}],
  b:[{kind:'join',text:'가입 9,000P',status:'ended'}],
  c:[{kind:'join',text:'가입 2,000P',status:'needs-check'}]}};

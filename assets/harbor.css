@@ -334,7 +334,7 @@ align-items:center;padding:10px 0;border-top:1px solid var(--line,#e4e9f2)}
 .hb-featured-info{min-width:0}.hb-featured-info .hb-date{margin:5px 0 0;font-size:12px;line-height:1.5}
 .hb-featured-item .hb-button{margin:0;padding:10px 12px;min-width:0;white-space:nowrap;font-size:12px}
 .hb-featured>.hb-sub{margin-bottom:12px}.hb-featured>.hb-date{margin-top:10px}
-.hb-featured-rating{color:#805000;font-weight:700}.hb-featured>.hb-date{line-height:1.7;margin-bottom:0}
+.hb-featured-rating{color:#315fdd;font-weight:700;font-size:16px;line-height:1.5}.hb-featured>.hb-date{line-height:1.7;margin-bottom:0}
 
 .hb-benefit-scroll{overflow-x:auto}
 .hb-benefit-list{list-style:none;
@@ -353,3 +353,5 @@ margin-left:.75rem}
 .hb-benefit-list strong{font-weight:600}
 .hb-benefit-list p{margin:.5rem 0 0}
 .hb-benefit-scroll th,.hb-benefit-scroll td{min-width:7rem}
+
+.hb-featured-info .hb-sideitem small{margin-top:4px}.hb-featured>h3{margin-bottom:14px}

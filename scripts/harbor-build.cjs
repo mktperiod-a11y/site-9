@@ -144,14 +144,11 @@ page('',title,hero('P2P사이트·웹하드 순위','이용 조건은 꼼꼼하�
 `<div class="hb-grid"><div><section class="hb-section"><div class="hb-topline"><h2>웹하드 TOP 10</h2>
 <span>전체 ${rows.length}곳 비교</span></div>${rows.map(card).join('')}</section>${chart}${comparison}${benefitsTable}${signupGuide}
 <section class="hb-panel"><h2>자주 묻는 질문</h2>${faqs(faq)}</section></div><aside>
-<section class="hb-panel hb-featured"><span class="hb-eyebrow">가입 혜택 비교</span><h3>가입 혜택이 큰 서비스</h3>
-<p class="hb-sub">등록된 가입 포인트 숫자 기준 상위 3곳입니다.</p>
+<section class="hb-panel hb-featured"><h3>가입 혜택이 큰 서비스</h3>
 ${topSignups(benefitsData,rows,today).map(x=>`<div class="hb-featured-item">
 <div class="hb-featured-info"><a class="hb-sideitem" href="${href('webhard/'+x.id+'/')}">${esc(x.name)}<small>
-<strong class="hb-featured-rating">${esc(x.benefit.text)}</strong></small></a>
-<p class="hb-date">${benefitLabel(x.benefit)}</p></div>${go(x)}</div>`).join('')}
-<p class="hb-date">포인트 단위·사용 범위가 달라 실제 가치 순위와는 다릅니다.
-동일 숫자는 현재 목록 순서로 표시합니다. 지급 조건은 공식 사이트에서 확인하세요.</p>
+<strong class="hb-featured-rating">${esc(x.benefit.text.replace(/^가입\s*/,''))}</strong></small></a></div>${go(x)}</div>`).join('')}
+<p class="hb-date">등록 포인트순 · 현재 지급 조건은 공식 사이트에서 확인하세요.</p>
 </section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">신규가입 이벤트의 지급 조건과<br>포인트 사용 범위를 확인하세요.</p>
 <a class="hb-button" href="${href('#benefits')}">신규가입 이벤트 확인</a></section>
 <p class="hb-note">${metricNote} 다운로드는 공개 구간의 하한값을 사용합니다.</p>
