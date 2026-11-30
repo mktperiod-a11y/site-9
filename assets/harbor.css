@@ -373,3 +373,9 @@ padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line)}
 .hb-guide+.hb-note{margin:12px 0 0}
 .hb-chartrow{margin:10px 0}
 @media(max-width:600px){.hb-guide{grid-template-columns:1fr}.hb-guide-item dl{font-size:12px}}
+
+.hb-update:before{display:none}
+.hb-live{position:relative;width:8px;height:8px;border-radius:50%;background:#1fb45a;flex:none}
+.hb-live:after{content:'';position:absolute;inset:0;border-radius:50%;background:#1fb45a;animation:hb-ping 1.8s ease-out infinite}
+@keyframes hb-ping{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.hb-live:after{animation:none}}

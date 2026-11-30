@@ -113,7 +113,7 @@ const active=entries(fixture,'sample','2026-11-30');
 assert.deepEqual(active.map(b=>b.text),['pending','today','missing source']);
 assert.deepEqual(active.map(b=>b.verified),[false,true,false]);
 assert.deepEqual(entries(fixture,'unknown','2026-11-30'),[]);
-assert(environmentHome.includes('가입 혜택과 이벤트 비교')&&environmentHome.includes('현재 조건 확인 필요'));
+assert(environmentHome.includes('가입 혜택과 이벤트 비교')&&environmentHome.includes('현재 조건 확인이 필요'));
 const picks=fs.readFileSync('_site/picks.html','utf8');
 for(const x of rows){
  const detail=fs.readFileSync(`_site/webhard/${x.id}/index.html`,'utf8');

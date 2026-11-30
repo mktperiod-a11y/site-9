@@ -47,7 +47,7 @@ ${b.expiresAt?` · 종료 ${esc(b.expiresAt)}`:' · 종료일 미확인'}</p></l
 const anyVerified=rows.some(x=>benefitsFor(x).some(b=>b.verified));
 const head=(t,meta)=>`<div class="hb-panel-head"><h2>${t}</h2>${meta?`<span>${meta}</span>`:''}</div>`;
 const benefitsTable=`<section class="hb-panel" id="benefits">${head('가입 혜택과 이벤트 비교',`자료 반영 ${esc(benefitsData.importedAt)}`)}
-<p class="hb-sub">운영 자료에 등록된 혜택입니다.${anyVerified?'':' 모두 <strong class="hb-status">현재 조건 확인 필요</strong> 상태이며,'} 지급 여부는 공식 사이트에서 확인하세요.</p>
+<p class="hb-sub">운영 자료에 등록된 혜택입니다.${anyVerified?'':' <strong class="hb-status">현재 조건 확인이 필요합니다.</strong>'} 자세한 내용은 공식 사이트에서 확인해주세요.</p>
 <div class="hb-benefit-scroll"><table class="hb-table hb-benefit-table"><caption class="hb-date">포인트 단위가 서로 달라 금액 순위가 아닙니다.</caption>
 <thead><tr><th scope="col">서비스</th><th scope="col">가입 혜택</th><th scope="col">이벤트</th>${anyVerified?'<th scope="col">확인 상태</th>':''}</tr></thead>
 <tbody>${rows.map(x=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a></th>
@@ -107,7 +107,7 @@ ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}
  write(p||'index.html',html);
 }
 const hero=(t,sub)=>`<section class="hb-hero"><span class="hb-eyebrow">WEBHARD GUIDE</span><h1>${t}</h1>
-<p class="hb-sub">${sub}</p><span class="hb-update">업데이트 ${[data.updated,environments.checkedAt].sort().at(-1)} <span>· ${rows.length}곳 비교</span></span></section>`;
+<p class="hb-sub">${sub}</p><span class="hb-update"><span class="hb-live" aria-hidden="true"></span>업데이트 ${[data.updated,environments.checkedAt].sort().at(-1)}</span></section>`;
 const card=x=>`<article class="hb-card"><div class="hb-number">${x.rank}<span class="hb-move">${move(x)}</span></div>
 <a href="${href('webhard/'+x.id+'/')}"><img class="hb-logo" src="${logoHref(x)}" alt="${esc(x.name)} 로고" width="96" height="42"></a>
 <div><a class="hb-name" href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a>
