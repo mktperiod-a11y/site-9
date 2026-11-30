@@ -1,6 +1,9 @@
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const {rank}=require('./harbor-rank.cjs');
 const data=JSON.parse(fs.readFileSync('data/webhards.json','utf8'));
+const benefitsData=JSON.parse(fs.readFileSync('data/benefits.json','utf8'));
+const {entries:benefitEntries}=require('./harbor-benefits.cjs');
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date());
 const environments=JSON.parse(fs.readFileSync('data/environments.json','utf8'));
 const rows=rank(data),base=(process.env.SITE_URL||'https://site-url.invalid').replace(/\/$/,'');
 const brand='혜택나침반';const out='_site';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out);
@@ -32,6 +35,25 @@ const environmentDetail=x=>`${environment(x)}<p class="hb-sub">${esc(envFor(x).n
 <dt>확인 출처</dt><dd>공식 PC·모바일 웹, 서비스·고객센터 안내, 개발사 앱 정보</dd></dl>
 <p class="hb-date">공식 안내 기준입니다. 웹 접속 가능 여부와 영상 재생·파일 저장 지원은 다릅니다.
 실제 기기에서 로그인 후 재생·다운로드하는 과정은 검증하지 않았습니다.</p>`;
+const benefitsFor=x=>benefitEntries(benefitsData,x.id,today);
+const benefitLabel=b=>b.verified?'공식 확인':'현재 조건 확인 필요';
+const benefitList=(x,match=()=>true)=>benefitsFor(x).filter(match).length?`<ul class="hb-benefit-list">${benefitsFor(x).filter(match).map(b=>`<li>
+<span class="hb-benefit-kind">${b.kind==='join'?'가입':'이벤트'}</span><strong>${esc(b.text)}</strong>
+<span class="hb-benefit-status">${benefitLabel(b)}</span>
+${b.conditions?`<p>${esc(b.conditions)}</p>`:''}
+<p class="hb-date">${b.verified?`공식 확인 ${esc(b.verifiedAt)}`:'운영 자료 기준 · 공식 조건 재확인 필요'}
+${b.expiresAt?` · 종료 ${esc(b.expiresAt)}`:' · 종료일 미확인'}</p></li>`).join('')}</ul>`:
+'<p class="hb-sub">등록된 혜택이 없습니다. 공식 사이트에서 확인하세요.</p>';
+const benefitsTable=`<section class="hb-panel" id="benefits"><h2>가입 혜택과 이벤트 비교</h2>
+<p class="hb-sub">가입 포인트, 앱 설치 보상, 이용권 행사를 함께 살펴보세요.
+아래는 운영 자료에 등록된 내용이며, 현재 지급 여부와 사용 조건은 공식 사이트에서 확인하세요.</p>
+<p class="hb-date">자료 반영 ${esc(benefitsData.importedAt)} · 현재 공식 확인일과는 다릅니다.
+포인트 단위와 사용 범위가 달라 금액만으로 순위를 매기지 않습니다.</p>
+<div class="hb-benefit-scroll"><table class="hb-table"><caption>서비스별 등록 혜택과 확인 상태</caption>
+<thead><tr><th scope="col">서비스</th><th scope="col">가입 혜택</th><th scope="col">이벤트</th><th scope="col">확인 상태</th></tr></thead>
+<tbody>${rows.map(x=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a></th>
+${['join','event'].map(kind=>`<td>${benefitsFor(x).filter(b=>b.kind===kind).map(b=>esc(b.text)).join('<br>')||'미등록'}</td>`).join('')}
+<td>${benefitsFor(x).length?(benefitsFor(x).every(b=>b.verified)?'공식 확인':'현재 조건 확인 필요'):'미등록'}</td></tr>`).join('')}</tbody></table></div></section>`;
 const move=x=>{const old=data.previousRanks[x.id];return old==null?'NEW':old===x.rank?'–':
  `${old>x.rank?'▲':'▼'}${Math.abs(old-x.rank)}`;};
 const go=x=>`<a class="hb-button" href="${href('go/'+x.id+'/')}" target="_blank" rel="noopener noreferrer">사이트 바로가기 ↗</a>`;
@@ -106,10 +128,21 @@ const chart=`<section class="hb-panel"><h2>종합 지수 비교</h2><p class="hb
 ${rows.map(x=>`<div class="hb-chartrow"><span>${x.name}</span><div class="hb-track" role="img" aria-label="${x.name} 지수 ${x.score?.toFixed(1)||'미확인'}점">${x.score==null?'':
  `<div class="hb-fill hb-bar-${x.id}"></div>`}</div><span>${x.score==null?'–':x.score.toFixed(1)}</span></div>`).join('')}
 <p class="hb-date">${metricNote}</p></section>`;
+const signupGuide=`<section class="hb-panel" id="signup-guide"><h2>신규가입 이벤트, 받기 전에 확인하세요</h2>
+<p class="hb-sub">가입 포인트와 첫 결제 할인은 조건이 다릅니다. 받을 수 있는 혜택과 실제로 쓸 수 있는 범위를 함께 살펴보세요.</p>
+<table class="hb-table"><caption>혜택 유형별 확인할 조건</caption><thead><tr><th scope="col">혜택 유형</th><th scope="col">받는 조건</th><th scope="col">사용 전 확인</th></tr></thead>
+<tbody><tr><th scope="row">신규가입 포인트</th><td>가입만으로 받는지, 본인인증까지 필요한지</td><td>지급일, 사용 기한, 이용 가능한 콘텐츠</td></tr>
+<tr><th scope="row">첫 결제 할인</th><td>최소 결제금액과 적용 결제수단</td><td>할인 후 결제금액, 다음 회차 요금</td></tr>
+<tr><th scope="row">무료 체험·이용권</th><td>신규회원 대상 여부와 결제수단 등록 조건</td><td>체험 종료일, 자동결제 여부, 해지 방법</td></tr>
+<tr><th scope="row">출석·참여 보상</th><td>매일 출석 또는 미션 완료 여부</td><td>보상 수령 버튼, 지급 횟수, 중복 참여 조건</td></tr></tbody></table>
+<h3>포인트 숫자보다 먼저 볼 것</h3>
+<ul class="hb-list"><li>보고 싶은 콘텐츠에 보너스 포인트를 사용할 수 있는지 확인하세요.</li>
+<li>유효기간 안에 쓸 수 있는 양인지 확인하세요. 포인트를 현금과 같은 가치로 계산하지 마세요.</li>
+<li>가입 혜택과 유료 이용권을 구분하고, 결제 전에는 반복 결제 조건을 확인하세요.</li></ul></section>`;
 const title=`P2P사이트 순위 TOP 10 (${data.updated.slice(0,4)}년 ${Number(data.updated.slice(5,7))}월) | 최신 웹하드 추천·이용 환경 비교`;
 page('',title,hero('P2P사이트·웹하드 순위','이용 조건은 꼼꼼하게, 비교는 간편하게.<br>10곳의 이용 환경과 공개 정보를 한곳에서 살펴보세요.')+
 `<div class="hb-grid"><div><section class="hb-section"><div class="hb-topline"><h2>웹하드 TOP 10</h2>
-<span>전체 ${rows.length}곳 비교</span></div>${rows.map(card).join('')}</section>${chart}${comparison}
+<span>전체 ${rows.length}곳 비교</span></div>${rows.map(card).join('')}</section>${chart}${comparison}${benefitsTable}${signupGuide}
 <section class="hb-panel"><h2>자주 묻는 질문</h2>${faqs(faq)}</section></div><aside>
 <section class="hb-panel hb-featured"><span class="hb-eyebrow">추천 서비스</span><h3>먼저 살펴볼 서비스</h3>
 <p class="hb-sub">온디스크와 케이디스크의<br>이용 환경과 앱 정보를 확인하세요.</p>
@@ -118,8 +151,8 @@ ${['ondisk','kdisk'].map(id=>rows.find(x=>x.id===id)).map(x=>`<div class="hb-fea
 앱 평점 <strong class="hb-featured-rating">★ ${rating(x.metrics.rating)}</strong> · 5점 기준</small></a>
 ${go(x)}</div>`).join('')}
 <p class="hb-date">운영자가 선정한 추천 서비스입니다.<br>앱 지수 순위와는 별개입니다.</p>
-</section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">결제 전 확인할<br>요금과 콘텐츠 이용 조건</p>
-<a class="hb-button" href="${href('criteria.html')}">이용 전 체크리스트 →</a></section>
+</section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">신규가입 이벤트의 지급 조건과<br>포인트 사용 범위를 확인하세요.</p>
+<a class="hb-button" href="${href('#benefits')}">신규가입 이벤트 확인</a></section>
 <p class="hb-note">${metricNote} 다운로드는 공개 구간의 하한값을 사용합니다.</p>
 </aside></div>`,faq,[{'@context':'https://schema.org','@type':'ItemList',name:'웹하드 비교 목록',
  itemListElement:rows.map(x=>({'@type':'ListItem',position:x.rank,name:x.name,url:href('webhard/'+x.id+'/')}))}]);
@@ -129,6 +162,9 @@ for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x)
  hero(x.name+' 이용 정보',`${x.rank}번째 비교 서비스 · ${move(x)} · 편집 별점 ${x.stars.toFixed(1)}`)+
  `<div class="hb-narrow"><section class="hb-panel"><img class="hb-logo" src="${logoHref(x)}" alt="${x.name} 로고">
  <h2>이용 환경</h2>${environmentDetail(x)}${go(x)}</section>
+ <section class="hb-panel"><h2>등록된 가입 혜택과 이벤트</h2>${benefitList(x)}
+ <p class="hb-note">참고 운영 자료에서 가져온 내용입니다. 가입 경로·본인인증·대상 콘텐츠에 따라 조건이 다를 수 있습니다.</p>
+ ${go(x)}</section>
  <section class="hb-panel"><h2>지수 구성과 공개 지표</h2>
  <p class="hb-date">${basis}</p>
  <p class="hb-sub">${appMode?'검색 관심도 미반영':`인기 ${x.parts?.pop.toFixed(1)||'–'}`} /
@@ -150,7 +186,9 @@ const groups=[['맥 전용 다운로드 프로그램 안내',rows.filter(x=>envF
  ['앱 평점 비교',rows.filter(x=>x.metrics.rating!=null).sort((a,b)=>b.metrics.rating-a.metrics.rating)],
  ['다운로드 비교',rows.filter(x=>x.metrics.downloads!=null).sort((a,b)=>b.metrics.downloads-a.metrics.downloads)]];
 page('picks.html','조건별 웹하드 추천 | '+brand,hero('내 조건에 맞는 웹하드','공식 맥 프로그램 안내와 공개 앱 지표로 비교하세요. 맥 다운로드에는 전용 프로그램이 필요합니다.')+
- groups.filter(([,v])=>v.length>=2).map(([t,v])=>`<section class="hb-panel"><h2>${t}</h2>${v.map(card).join('')}</section>`).join(''));
+ groups.filter(([,v])=>v.length>=2).map(([t,v])=>`<section class="hb-panel"><h2>${t}</h2>${v.map(card).join('')}</section>`).join('')+
+ `<section class="hb-panel"><h2>혜택 유형으로 찾아보기</h2><p class="hb-sub">운영 자료의 등록 내용으로 분류했습니다. 현재 진행 여부는 각 공식 사이트에서 확인하세요.</p>
+ ${[['가입 포인트 안내',b=>b.kind==='join'],['앱 설치 보상 안내',b=>b.text.includes('앱 설치')],['페이백 안내',b=>b.text.includes('페이백')]].map(([label,match])=>{const selected=rows.filter(x=>benefitsFor(x).some(match));return selected.length?`<h3>${label}</h3>${selected.map(x=>`<article><a href="${href('webhard/'+x.id+'/')}">${esc(x.name)}</a>${benefitList(x,match)}</article>`).join('')}`:'';}).join('')}</section>`);
 page('criteria.html','웹하드 순위 기준 | '+brand,hero('비교 기준을 확인하세요','숫자의 의미와 이용 전 확인할 조건을 안내합니다.')+
  `<section class="hb-panel hb-narrow"><h2>공개 지표로 비교합니다</h2><ul class="hb-list">
  <li>사용성: 구글 플레이 다운로드와 평점</li><li>애정: 공개 평가 수</li>

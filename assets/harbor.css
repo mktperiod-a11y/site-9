@@ -330,3 +330,21 @@ background:#f0f3f8;color:#46536a}
 
 .hb-featured-item{padding:0 0 16px}.hb-featured-item .hb-sideitem{padding:14px 0 10px}
 .hb-featured-rating{color:#805000;font-weight:700}.hb-featured>.hb-date{line-height:1.7;margin-bottom:0}
+
+.hb-benefit-scroll{overflow-x:auto}
+.hb-benefit-list{list-style:none;
+padding:0;
+margin:1rem 0}
+.hb-benefit-list li{padding:1rem 0;
+border-bottom:1px solid #e4e9f2}
+.hb-benefit-kind{font-size:.875rem;
+font-weight:500;
+color:#315fdd;
+margin-right:.75rem}
+.hb-benefit-status{display:inline-block;
+font-size:.875rem;
+color:#665519;
+margin-left:.75rem}
+.hb-benefit-list strong{font-weight:600}
+.hb-benefit-list p{margin:.5rem 0 0}
+.hb-benefit-scroll th,.hb-benefit-scroll td{min-width:7rem}

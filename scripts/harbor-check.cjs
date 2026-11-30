@@ -43,7 +43,7 @@ for(const e of Object.values(environments.services)){
  assert(e.sources.length>=3&&e.sources.every(s=>s.url.startsWith('https://')));
 }
 const environmentHome=fs.readFileSync('_site/index.html','utf8');
-assert(!/가입 혜택|이번 달 웹하드 혜택|MONTHLY BENEFITS/.test(environmentHome));
+assert(!/이번 달 웹하드 혜택|MONTHLY BENEFITS/.test(environmentHome));
 assert.equal((environmentHome.match(/class="hb-env hb-env-mac"/g)||[]).length,2);
 assert.equal((environmentHome.match(/class="hb-env"/g)||[]).length,30);
 const table=environmentHome.match(/<thead>([^]*?)<\/thead>/)[1];
@@ -51,7 +51,7 @@ assert.equal((table.match(/scope="col"/g)||[]).length,5);
 for(const id of Object.keys(environments.services)){
  const detail=fs.readFileSync(`_site/webhard/${id}/index.html`,'utf8');
  assert(detail.includes('이용 환경')&&detail.includes(environments.checkedAt));
- assert(!detail.includes('가입 혜택과 이벤트'));
+ assert(detail.includes('등록된 가입 혜택과 이벤트'));
 }
 const {parsePage}=require('./harbor-collect.cjs');
 const sample='<script type="application/ld+json">'+
@@ -94,3 +94,32 @@ try{
  assert(!/Co-Authored-By:|Generated with|chatgpt\.com\/c\//i.test(log));
 }catch(e){if(e.status!==128)throw e;}
 console.log('규칙·결과물·개인정보 검사 통과');
+
+const benefits=JSON.parse(fs.readFileSync('data/benefits.json'));
+const {entries}=require('./harbor-benefits.cjs');
+assert.deepEqual(Object.keys(benefits.services).sort(),data.webhards.map(x=>x.id).sort());
+for(const list of Object.values(benefits.services))for(const b of list){
+ assert(['join','event'].includes(b.kind));
+ assert(['needs-check','verified','ended'].includes(b.status));
+ if(b.status==='verified')assert(b.verifiedAt&&b.sourceUrl?.startsWith('https://'));
+}
+const fixture={services:{sample:[
+ {kind:'join',text:'expired',status:'verified',verifiedAt:'2026-10-01',sourceUrl:'https://example.org',expiresAt:'2026-11-29'},
+ {kind:'event',text:'ended',status:'ended'},
+ {kind:'event',text:'pending',status:'needs-check'},
+ {kind:'join',text:'today',status:'verified',verifiedAt:'2026-11-30',sourceUrl:'https://example.org',expiresAt:'2026-11-30'},
+ {kind:'join',text:'missing source',status:'verified',verifiedAt:'2026-11-30'}]}};
+const active=entries(fixture,'sample','2026-11-30');
+assert.deepEqual(active.map(b=>b.text),['pending','today','missing source']);
+assert.deepEqual(active.map(b=>b.verified),[false,true,false]);
+assert.deepEqual(entries(fixture,'unknown','2026-11-30'),[]);
+assert(environmentHome.includes('가입 혜택과 이벤트 비교')&&environmentHome.includes('현재 조건 확인 필요'));
+const picks=fs.readFileSync('_site/picks.html','utf8');
+for(const x of rows){
+ const detail=fs.readFileSync(`_site/webhard/${x.id}/index.html`,'utf8');
+ for(const b of entries(benefits,x.id,new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul'}).format(new Date()))){
+  assert(environmentHome.includes(b.text)&&detail.includes(b.text),'홈·상세 혜택 동기화');
+  if(b.kind==='join'||b.text.includes('앱 설치')||b.text.includes('페이백'))assert(picks.includes(b.text));
+ }
+}
+console.log('혜택 데이터 연결·종료 처리·확인 상태 검사 통과');

@@ -1,0 +1,180 @@
+{
+  "importedAt": "2026-11-30",
+  "sourceType": "operator-maintained-reference",
+  "sourceNote": "참고 서비스의 운영자 입력 자료. 현재 공식 혜택 검증과 구분.",
+  "services": {
+    "ondisk": [
+      {
+        "kind": "join",
+        "text": "가입 10,000BP",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      },
+      {
+        "kind": "event",
+        "text": "앱 설치 2,000P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "kdisk": [
+      {
+        "kind": "join",
+        "text": "가입 10,000BP",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      },
+      {
+        "kind": "event",
+        "text": "앱 설치 쿠폰 3장",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "filejo": [
+      {
+        "kind": "join",
+        "text": "가입 500P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      },
+      {
+        "kind": "event",
+        "text": "방송 3사 100원",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "yesfile": [
+      {
+        "kind": "join",
+        "text": "가입 1,000P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "filesun": [
+      {
+        "kind": "join",
+        "text": "가입 300P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      },
+      {
+        "kind": "event",
+        "text": "야간 50% 페이백",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "filecookie": [
+      {
+        "kind": "join",
+        "text": "가입 1,000P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      },
+      {
+        "kind": "event",
+        "text": "VIP 이벤트",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "filenori": [
+      {
+        "kind": "join",
+        "text": "가입 2,000P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      },
+      {
+        "kind": "event",
+        "text": "골라받기 3배 행사",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "wedisk": [
+      {
+        "kind": "join",
+        "text": "가입 2,000P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      },
+      {
+        "kind": "event",
+        "text": "포인트 3배 사은행사",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "filebogo": [
+      {
+        "kind": "join",
+        "text": "가입 1,000P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ],
+    "filestar": [
+      {
+        "kind": "join",
+        "text": "가입 300P",
+        "status": "needs-check",
+        "verifiedAt": null,
+        "expiresAt": null,
+        "conditions": null,
+        "sourceUrl": null
+      }
+    ]
+  }
+}
