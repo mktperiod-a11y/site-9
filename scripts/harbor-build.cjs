@@ -114,7 +114,7 @@ const card=x=>`<article class="hb-card"><div class="hb-number">${x.rank}<span cl
 ${environment(x)}</div>
 <div class="hb-card-action"><div class="hb-rating" aria-label="편집 별점 ${x.stars.toFixed(1)}점">
 <span class="hb-rating-star" aria-hidden="true">★</span><strong>${x.stars.toFixed(1)}</strong>
-<small>편집 별점</small></div>${go(x)}</div></article>`;
+</div>${go(x)}</div></article>`;
 const comparison=`<section class="hb-panel" id="compare">${head('한눈에 비교하기',`Google Play · ${data.metricsDate||'미수집'} 수집`)}
 <table class="hb-table"><caption class="hb-date">다운로드는 공개 구간 하한값 · 평점은 한국 지역 영문 페이지 기준 · –는 미확인</caption>
 <thead><tr>${['서비스','앱 평점','평가 수','다운로드',appMode?'앱 지수':'지수'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>

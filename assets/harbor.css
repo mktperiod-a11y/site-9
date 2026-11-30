@@ -396,3 +396,17 @@ color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin
 .hb-section,.hb-panel[id]{scroll-margin-top:56px}}
 @media(max-width:600px){.hb-hero{padding-bottom:10px}.hb-tabs{margin-bottom:6px}.hb-topline h2{margin:8px 0}}
 @media(max-width:600px){.hb-hero{padding-bottom:6px}}
+
+/* compact cards */
+.hb-card{min-height:0;padding:12px 18px;grid-template-columns:35px 100px minmax(0,1fr) auto;margin-bottom:8px}
+.hb-card .hb-name{min-height:32px}
+.hb-card .hb-environments{margin:0}
+.hb-card-action{flex-direction:row;align-items:center;gap:14px}
+.hb-card .hb-rating{background:none;border:0;padding:0;gap:3px;flex-wrap:nowrap}
+.hb-card .hb-rating-star{font-size:18px}.hb-card .hb-rating strong{font-size:20px}
+.hb-card .hb-button{min-width:126px}
+@media(max-width:600px){.hb-card{min-height:0;padding:10px;grid-template-columns:22px 56px minmax(0,1fr)}
+.hb-card>.hb-number{padding-top:6px}.hb-card .hb-rating strong{font-size:18px}.hb-card .hb-button{min-width:0}}
+/* softer side buttons */
+.hb-featured .hb-button{background:var(--pale);color:var(--key)!important;box-shadow:none;border:1px solid #d3dffb}
+.hb-featured .hb-button:hover{background:#e1e9ff;filter:none;box-shadow:none}
