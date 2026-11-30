@@ -10,6 +10,9 @@ const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('nod
  await page.addInitScript(()=>{window.hbViolations=[];document.addEventListener('securitypolicyviolation',e=>{
  window.hbViolations.push(e.violatedDirective);});});
  await page.goto(base,{waitUntil:'networkidle'});
+ await page.evaluate(()=>document.fonts.ready);
+ assert(await page.evaluate(()=>[400,500,600,700].every(w=>document.fonts.check(`${w} 16px Pretendard`))),
+  '로컬 프리텐다드 로딩');
  const urls=await page.locator('a').evaluateAll(links=>[...new Set(links.map(a=>a.href))]);
  for(const url of urls.filter(u=>u.startsWith(base)&&!u.includes('/go/'))){
  await page.goto(url,{waitUntil:'networkidle'});

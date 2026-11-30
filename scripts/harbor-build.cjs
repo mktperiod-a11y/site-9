@@ -61,6 +61,7 @@ function page(p,title,body,items=[],extra=[]){
 <link rel="icon" href="${href('assets/harbor-icon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${href('assets/harbor-icon.ico')}">
 <link rel="apple-touch-icon" href="${href('assets/harbor-icon-192.png')}">
+<link rel="preload" href="${href('assets/fonts/harbor-pretendard.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${href('assets/harbor.css')}?v=${styleVersion}">
 ${scripts.map(s=>`<script type="application/ld+json">${s}</script>`).join('\n')}</head><body>
 <header><div class="hb-wrap hb-head"><a class="hb-brand" href="${href('')}"><img src="${href('assets/harbor-icon.svg')}" width="30" height="30" alt=""> ${brand}</a>

@@ -5,6 +5,13 @@ const excluded=['미투디스크','파일캐스트','파일이즈','애플파일
  'me2disk','filecast','fileis','applefile','smartfile','pdpop'];
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(p+'/'+e.name):[p+'/'+e.name]);
 const patterns=(process.env.PRIVACY_PATTERNS||'').split(/[\n,]/).filter(Boolean);
+const css=fs.readFileSync('assets/harbor.css','utf8');
+assert(css.includes("font-family:'Pretendard',sans-serif"));
+assert(css.includes('font-weight:400 700'));
+for(const m of css.matchAll(/font-weight:\s*(\d+)(?:\s+(\d+))?/g)){
+ for(const value of m.slice(1).filter(Boolean))assert([400,500,600,700].includes(Number(value)),'글꼴 굵기 단계');
+}
+assert.equal(fs.readFileSync('assets/fonts/harbor-pretendard.woff2').subarray(0,4).toString(),'wOF2');
 const rows=rank(data);assert.equal(rows.length,10);assert.deepEqual(rows,rank(data));
 for(const x of data.webhards){
  assert(!excluded.some(s=>JSON.stringify(x).toLowerCase().includes(s.toLowerCase())),'차단 서비스');

@@ -1,3 +1,5 @@
+@font-face{font-family:'Pretendard';src:url('fonts/harbor-pretendard.woff2') format('woff2');
+font-style:normal;font-weight:400 700;font-display:swap}
 :root{--ink:#182239;
 --muted:#57647a;
 --key:#315fdd;
@@ -7,7 +9,7 @@
 
 --radius:16px;
 --space:20px;
-font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Malgun Gothic','Noto Sans KR',sans-serif;
+font-family:'Pretendard',sans-serif;
 color:var(--ink);
 background:var(--bg)}
 *{box-sizing:border-box}body{margin:0}a{color:inherit;
@@ -23,7 +25,7 @@ align-items:center;
 justify-content:space-between;
 min-height:80px;
 gap:20px}
-.hb-brand{font-weight:800;
+.hb-brand{font-weight:700;
 font-size:21px;
 letter-spacing:-1px}.hb-brand b{color:var(--key)}nav{display:flex;
 gap:24px}
@@ -34,7 +36,7 @@ font-size:14px;
 font-weight:700}
 .hb-hero{padding:44px 0 30px}.hb-eyebrow{color:var(--key);
 font-size:12px;
-font-weight:800;
+font-weight:700;
 letter-spacing:2px}
 h1{font-size:38px;
 letter-spacing:-1.8px;
@@ -67,14 +69,14 @@ gap:14px;
 margin-bottom:10px;
 min-height:106px}.hb-card:nth-child(-n+3){border-color:#c1cff8}
 .hb-number{font-size:25px;
-font-weight:800;
+font-weight:700;
 color:var(--muted);
 text-align:center}
 .hb-card:nth-child(-n+3) .hb-number{color:var(--key)}.hb-logo{width:96px;
 height:42px;
 object-fit:contain}
 .hb-name{font-size:17px;
-font-weight:800;
+font-weight:700;
 min-height:44px;
 display:inline-flex;
 align-items:center}
@@ -199,7 +201,7 @@ align-items:center}
 @media(max-width:600px){.hb-name{min-height:44px}.hb-card .hb-button{font-size:10px}}
 
 body{font-weight:500;
--webkit-font-smoothing:antialiased}h1,h2,h3{font-weight:800}
+-webkit-font-smoothing:antialiased}h1,h2,h3{font-weight:700}
 .hb-brand{display:inline-flex;
 gap:9px;
 align-items:center;
@@ -207,8 +209,8 @@ min-height:44px;
 white-space:nowrap}
 .hb-brand img{border-radius:10px;
 box-shadow:0 3px 9px #315fdd24}
-header{box-shadow:0 2px 12px #18223904}.hb-head nav a{font-weight:750}
-.hb-hero{position:relative}.hb-hero h1{font-weight:850}.hb-hero .hb-sub{font-weight:550;
+header{box-shadow:0 2px 12px #18223904}.hb-head nav a{font-weight:700}
+.hb-hero{position:relative}.hb-hero h1{font-weight:700}.hb-hero .hb-sub{font-weight:500;
 color:#45536b}
 .hb-update{display:inline-flex;
 align-items:center;
@@ -227,19 +229,19 @@ height:6px;
 background:var(--key);
 border-radius:50%}
 .hb-update>span{color:var(--muted);
-font-weight:600}.hb-topline h2{font-weight:850}
+font-weight:600}.hb-topline h2{font-weight:700}
 .hb-card{box-shadow:0 3px 13px #18223905;
 transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .hb-card:nth-child(-n+3){border-color:#b9caf8;
 box-shadow:0 4px 16px #315fdd0a}
 .hb-card:nth-child(1){background:linear-gradient(105deg,#f2f6ff,#fff 55%);
 border:2px solid #97b0fa}
-.hb-number{font-weight:850;
+.hb-number{font-weight:700;
 font-variant-numeric:tabular-nums}.hb-move{font-weight:700}
-.hb-name{font-weight:800;
-letter-spacing:-.5px}.hb-chip{font-weight:750;
+.hb-name{font-weight:700;
+letter-spacing:-.5px}.hb-chip{font-weight:700;
 padding:6px 8px}
-.hb-reason,.hb-date{font-weight:550}.hb-card-action{display:flex;
+.hb-reason,.hb-date{font-weight:500}.hb-card-action{display:flex;
 flex-direction:column;
 gap:8px}
 .hb-rating{display:flex;
@@ -255,30 +257,30 @@ padding:5px 8px;
 line-height:1.15}
 .hb-rating-star{color:#e6a000;
 font-size:23px}.hb-rating strong{font-size:25px;
-font-weight:850;
+font-weight:700;
 color:#754400;
 
 font-variant-numeric:tabular-nums}.hb-rating small{font-size:10px;
 font-weight:700;
 color:#805d20}
-.hb-button{font-weight:800;
+.hb-button{font-weight:700;
 background:linear-gradient(135deg,#386bec,#2853cc);
 box-shadow:0 3px 7px #315fdd20}
 .hb-panel{box-shadow:0 3px 16px #18223904}.hb-panel h2{padding-bottom:12px;
 border-bottom:1px solid var(--line)}
-.hb-sideitem{font-weight:750}.hb-sideitem small{font-weight:550}.hb-track{height:11px;
+.hb-sideitem{font-weight:700}.hb-sideitem small{font-weight:500}.hb-track{height:11px;
 background:#e9edf5}
 .hb-fill{border-radius:8px;
 background:linear-gradient(90deg,#7599f2,#315fdd)}
-.hb-chartrow{font-weight:650}.hb-chartrow>span:last-child{font-weight:800;
+.hb-chartrow{font-weight:600}.hb-chartrow>span:last-child{font-weight:700;
 color:var(--key)}
-.hb-table thead{background:#f5f7fb}.hb-table th{font-weight:750}.hb-table td{font-weight:600}
-.hb-table .hb-app-rating{font-weight:800;
+.hb-table thead{background:#f5f7fb}.hb-table th{font-weight:700}.hb-table td{font-weight:600}
+.hb-table .hb-app-rating{font-weight:700;
 color:#805000;
 background:#fffcf0;
 white-space:nowrap}
 .hb-app-rating>span{color:#e6a000}.hb-table tbody tr:hover{background:#f8faff}
-summary{font-weight:750}details[open] summary{color:var(--key)}
+summary{font-weight:700}details[open] summary{color:var(--key)}
 @media(hover:hover){.hb-card:hover{transform:translateY(-2px);
 border-color:#8eaaf3;
 box-shadow:0 8px 22px #315fdd12}
@@ -302,8 +304,15 @@ text-align:center}
 .hb-card-action{gap:6px}.hb-chip{padding:5px 6px}.hb-panel h2{padding-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.hb-card{transition:none}.hb-card:hover{transform:none}}
 .hb-table thead th:nth-child(3),.hb-table td.hb-app-rating{text-align:center}
-.hb-table caption{text-align:left;caption-side:top;padding:0 0 14px;line-height:1.7;font-weight:550}
+.hb-table caption{text-align:left;caption-side:top;padding:0 0 14px;line-height:1.7;font-weight:500}
 .hb-panel:has(.hb-table)>.hb-date{line-height:1.7;margin-bottom:6px}
 .hb-table th:nth-child(2),.hb-table td:nth-child(2),
 .hb-table th:nth-child(4),.hb-table td:nth-child(4){text-align:center}
 summary{color:var(--muted)}details[open] summary{color:var(--ink)}
+
+html{font-synthesis:none}body,button,input,select,textarea{font-family:'Pretendard',sans-serif}
+body,.hb-sub,.hb-reason,.hb-date,.hb-sideitem small,details p,.hb-note,footer,.hb-list{font-weight:400}
+.hb-table td,.hb-chip,.hb-update,.hb-update>span,.hb-chartrow,summary{font-weight:500}
+.hb-name,.hb-button,.hb-table th,.hb-head nav a,.hb-sideitem,details[open] summary{font-weight:600}
+h1,h2,h3,.hb-brand,.hb-number,.hb-rating strong,.hb-table .hb-app-rating{font-weight:700}
+.hb-chartrow>span:last-child,.hb-rating small{font-weight:600}
