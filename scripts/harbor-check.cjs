@@ -36,6 +36,23 @@ if(data.scoringMode==='app'){
  assert(!home.includes('공개 지표는 미수집 상태'));
  assert(!/href="https:\/\/play\.google\.com/.test(home),'스토어 직접 링크 노출');
 }
+const environments=JSON.parse(fs.readFileSync('data/environments.json'));
+assert.deepEqual(Object.keys(environments.services).sort(),data.webhards.map(x=>x.id).sort());
+for(const e of Object.values(environments.services)){
+ assert(['program','windows-required','unconfirmed'].includes(e.macStatus));
+ assert(e.sources.length>=3&&e.sources.every(s=>s.url.startsWith('https://')));
+}
+const environmentHome=fs.readFileSync('_site/index.html','utf8');
+assert(!/가입 혜택|이번 달 웹하드 혜택|MONTHLY BENEFITS/.test(environmentHome));
+assert.equal((environmentHome.match(/class="hb-env hb-env-mac"/g)||[]).length,2);
+assert.equal((environmentHome.match(/class="hb-env"/g)||[]).length,30);
+const table=environmentHome.match(/<thead>([^]*?)<\/thead>/)[1];
+assert.equal((table.match(/scope="col"/g)||[]).length,5);
+for(const id of Object.keys(environments.services)){
+ const detail=fs.readFileSync(`_site/webhard/${id}/index.html`,'utf8');
+ assert(detail.includes('이용 환경')&&detail.includes(environments.checkedAt));
+ assert(!detail.includes('가입 혜택과 이벤트'));
+}
 const {parsePage}=require('./harbor-collect.cjs');
 const sample='<script type="application/ld+json">'+
  JSON.stringify({aggregateRating:{ratingValue:'4.264705657958984',ratingCount:'215'}})+'</script>'+

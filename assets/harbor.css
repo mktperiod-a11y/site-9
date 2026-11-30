@@ -303,11 +303,9 @@ font-size:9px;
 text-align:center}
 .hb-card-action{gap:6px}.hb-chip{padding:5px 6px}.hb-panel h2{padding-bottom:10px}}
 @media(prefers-reduced-motion:reduce){.hb-card{transition:none}.hb-card:hover{transform:none}}
-.hb-table thead th:nth-child(3),.hb-table td.hb-app-rating{text-align:center}
+.hb-table thead th:not(:first-child),.hb-table td{text-align:center}
 .hb-table caption{text-align:left;caption-side:top;padding:0 0 14px;line-height:1.7;font-weight:500}
 .hb-panel:has(.hb-table)>.hb-date{line-height:1.7;margin-bottom:6px}
-.hb-table th:nth-child(2),.hb-table td:nth-child(2),
-.hb-table th:nth-child(4),.hb-table td:nth-child(4){text-align:center}
 summary{color:var(--muted)}details[open] summary{color:var(--ink)}
 
 html{font-synthesis:none}body,button,input,select,textarea{font-family:'Pretendard',sans-serif}
@@ -316,3 +314,16 @@ body,.hb-sub,.hb-reason,.hb-date,.hb-sideitem small,details p,.hb-note,footer,.h
 .hb-name,.hb-button,.hb-table th,.hb-head nav a,.hb-sideitem,details[open] summary{font-weight:600}
 h1,h2,h3,.hb-brand,.hb-number,.hb-rating strong,.hb-table .hb-app-rating{font-weight:700}
 .hb-chartrow>span:last-child,.hb-rating small{font-weight:600}
+
+.hb-environments{display:flex;flex-wrap:wrap;gap:5px;margin:3px 0 8px}
+.hb-env{font-size:12px;line-height:1.5;font-weight:500;padding:3px 6px;border-radius:5px;
+background:#f0f3f8;color:#46536a}
+.hb-env-mac{background:#edf2ff;color:#244bb5;font-weight:600;border:1px solid #c6d3f5}
+.hb-env-detail{display:grid;grid-template-columns:85px 1fr;gap:10px;font-size:14px;line-height:1.7}
+.hb-env-detail dt{font-weight:600}.hb-env-detail dd{margin:0;color:var(--muted)}
+@media(max-width:600px){.hb-card{grid-template-columns:22px 56px minmax(0,1fr)}
+.hb-card-action{grid-column:3;display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:flex-start}
+.hb-card-action .hb-rating{gap:4px}.hb-card-action .hb-rating small{width:auto;font-size:9px}
+.hb-card-action .hb-rating strong{font-size:19px}.hb-card-action .hb-button{flex:1;min-width:87px}
+.hb-environments{gap:4px;margin:0}.hb-env{font-size:11px;padding:2px 4px}
+.hb-card{min-height:130px}.hb-card>.hb-number{align-self:start;padding-top:12px}}

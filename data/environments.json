@@ -1,0 +1,276 @@
+{
+  "checkedAt": "2026-11-30",
+  "method": "공식 공개 웹·고객센터·개발사 앱 정보 확인. 로그인·결제·실제 기기 재생 및 다운로드는 미검증.",
+  "services": {
+    "ondisk": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "unconfirmed",
+      "note": "공식 PC·모바일 웹과 안드로이드 앱을 확인했습니다. 맥의 재생·다운로드 지원 안내는 확인되지 않았습니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://ondisk.co.kr/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.ondisk.co.kr/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://new.ondisk.co.kr/customer/faq?cate=DWN"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.ondisk.mobile4v18M&hl=en&gl=KR"
+        }
+      ]
+    },
+    "kdisk": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "unconfirmed",
+      "note": "PC 다운로드 프로그램과 모바일 서비스를 안내합니다. 맥 전용 다운로드·웹 재생 지원은 확인되지 않았습니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://kdisk.co.kr/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.kdisk.co.kr/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://www.kdisk.co.kr/index.php?high=DWN&mode=customer"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.kdisk.mobileapp5&hl=en&gl=KR"
+        }
+      ]
+    },
+    "filejo": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "program",
+      "note": "공식 서비스 안내에 Mac OS 전용 다운로드 프로그램이 있습니다. 맥에서 저장하려면 전용 프로그램 설치가 필요합니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://www.filejo.com/main/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.filejo.com/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://www.filejo.com/main/event.php?doc=main&type=service"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=kr.co.icoxs.mobile.filejo&hl=en&gl=KR"
+        }
+      ]
+    },
+    "yesfile": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "unconfirmed",
+      "note": "공식 PC·모바일 웹과 안드로이드 앱을 확인했습니다. 맥의 재생·다운로드 지원 안내는 확인되지 않았습니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://www.yesfile.com/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.yesfile.com/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://www.yesfile.com/customer"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.mnt.aos.yesfile.shortcuts&hl=en&gl=KR"
+        }
+      ]
+    },
+    "filesun": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "program",
+      "note": "공식 도움말에서 MacOS 전용 저장 프로그램 설치를 안내합니다. 웹만으로 저장하는 방식과 구분하세요.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://www.filesun.com/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.filesun.com/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://m.filesun.com/helpdesk/5/820817"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.is.filesun.version4&hl=en&gl=KR"
+        }
+      ]
+    },
+    "filecookie": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "unconfirmed",
+      "note": "공식 도움말에 PC 스트리밍과 아이폰·안드로이드 모바일 웹 이용 안내가 있습니다. 맥 재생·저장 지원은 별도 확인이 필요합니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://www.filekuki.com/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.filekuki.com/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://www.filekuki.com/customer/customer_center_main.jsp"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.filekukiv6&hl=en&gl=KR"
+        }
+      ]
+    },
+    "filenori": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "unconfirmed",
+      "note": "공식 모바일 웹과 안드로이드 앱을 확인했습니다. 콘텐츠별 모바일 이용 가능 여부가 다르며 맥 지원은 확인되지 않았습니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://www.filenori.com/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.filenori.com/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://www.filenori.com/noriNew/Support/quickQNA.do"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.FNoriShopGo&hl=en&gl=KR"
+        }
+      ]
+    },
+    "wedisk": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "windows-required",
+      "note": "공식 FAQ는 맥에서 내려받을 때 별도 Windows 환경이 필요하다고 안내합니다. macOS 자체 지원과는 구분하세요.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://www.wedisk.co.kr/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.wedisk.co.kr/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://m.wedisk.co.kr/wediskNew/Support/customerFreView.do?data=%7B%22cate_no%22%3A%2201%22%2C%22cate_sno%22%3A%221%22%2C%22id%22%3A%22335%22%2C%22cate_type%22%3A%2201%22%7D"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.WeGoGoGoGo&hl=en&gl=KR"
+        }
+      ]
+    },
+    "filebogo": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "unconfirmed",
+      "note": "공식 공지는 PC에서도 모바일 웹으로 실시간 바로보기를 안내합니다. macOS를 명시한 지원 안내는 확인되지 않았습니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://www.filebogo.com/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.filebogo.com/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://m.filebogo.com/customer.php?Page=1&act=notice_view&idx=32"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.winpeople.filebogo&hl=en&gl=KR"
+        }
+      ]
+    },
+    "filestar": {
+      "channels": [
+        "PC 웹",
+        "모바일 웹",
+        "안드로이드 앱"
+      ],
+      "macStatus": "unconfirmed",
+      "note": "공식 FAQ에 PC 전용 프로그램과 모바일 앱 이용 안내가 있습니다. 맥 재생·다운로드 지원은 확인되지 않았습니다.",
+      "sources": [
+        {
+          "label": "공식 PC 웹",
+          "url": "https://filestar.co.kr/"
+        },
+        {
+          "label": "공식 모바일 웹",
+          "url": "https://m.filestar.co.kr/mobile/"
+        },
+        {
+          "label": "공식 서비스·고객센터 안내",
+          "url": "https://m.filestar.co.kr/cs_faq"
+        },
+        {
+          "label": "개발사 안드로이드 앱 정보",
+          "url": "https://play.google.com/store/apps/details?id=com.me.filestar2&hl=en&gl=KR"
+        }
+      ]
+    }
+  }
+}
