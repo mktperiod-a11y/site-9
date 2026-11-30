@@ -328,7 +328,12 @@ background:#f0f3f8;color:#46536a}
 .hb-environments{gap:4px;margin:0}.hb-env{font-size:11px;padding:2px 4px}
 .hb-card{min-height:130px}.hb-card>.hb-number{align-self:start;padding-top:12px}}
 
-.hb-featured-item{padding:0 0 16px}.hb-featured-item .hb-sideitem{padding:14px 0 10px}
+.hb-featured-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;
+align-items:center;padding:10px 0;border-top:1px solid var(--line,#e4e9f2)}
+.hb-featured-item .hb-sideitem{padding:0;border:0}
+.hb-featured-info{min-width:0}.hb-featured-info .hb-date{margin:5px 0 0;font-size:12px;line-height:1.5}
+.hb-featured-item .hb-button{margin:0;padding:10px 12px;min-width:0;white-space:nowrap;font-size:12px}
+.hb-featured>.hb-sub{margin-bottom:12px}.hb-featured>.hb-date{margin-top:10px}
 .hb-featured-rating{color:#805000;font-weight:700}.hb-featured>.hb-date{line-height:1.7;margin-bottom:0}
 
 .hb-benefit-scroll{overflow-x:auto}
