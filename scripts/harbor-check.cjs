@@ -1,7 +1,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const {rank}=require('./harbor-rank.cjs');
 const data=JSON.parse(fs.readFileSync('data/webhards.json'));
-const excluded=['미투디스크','파일캐스트','파일이즈','애플파일','스마트파일','피디팝',
+const excluded=['미투디스크','파일캐스트','파일이즈','애플파일','스마트파일','피디팝','꿀파일','꿀 파일',
  'me2disk','filecast','fileis','applefile','smartfile','pdpop'];
 const walk=p=>fs.readdirSync(p,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(p+'/'+e.name):[p+'/'+e.name]);
 const patterns=(process.env.PRIVACY_PATTERNS||'').split(/[\n,]/).filter(Boolean);
@@ -53,6 +53,7 @@ const synthetic=structuredClone(data);synthetic.webhards.forEach((x,i)=>{
 const sr=rank(synthetic);assert.deepEqual(sr,rank(synthetic));assert(sr.find(x=>x.id===synthetic.webhards[9].id).rank<=2);
 for(const x of sr)assert(Math.abs(Object.values(x.parts).reduce((a,b)=>a+b,0)-x.score)<1e-8);
 for(const f of walk('_site')){
+ assert(!excluded.some(x=>f.toLowerCase().includes(x.toLowerCase())),`차단 파일명 ${f}`);
  if(!/\.(html|xml|txt|css|js|svg)$/.test(f))continue;
  const s=fs.readFileSync(f,'utf8');assert(!/site-url\.invalid|\{\{|<!--/.test(s),`미완성 결과물 ${f}`);
  assert(!excluded.some(x=>s.toLowerCase().includes(x.toLowerCase())),`차단 문자열 ${f}`);
