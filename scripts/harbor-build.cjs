@@ -115,14 +115,14 @@ ${environment(x)}</div>
 <div class="hb-card-action"><div class="hb-rating" aria-label="편집 별점 ${x.stars.toFixed(1)}점">
 <span class="hb-rating-star" aria-hidden="true">★</span><strong>${x.stars.toFixed(1)}</strong>
 <small>편집 별점</small></div>${go(x)}</div></article>`;
-const comparison=`<section class="hb-panel">${head('한눈에 비교하기',`Google Play · ${data.metricsDate||'미수집'} 수집`)}
+const comparison=`<section class="hb-panel" id="compare">${head('한눈에 비교하기',`Google Play · ${data.metricsDate||'미수집'} 수집`)}
 <table class="hb-table"><caption class="hb-date">다운로드는 공개 구간 하한값 · 평점은 한국 지역 영문 페이지 기준 · –는 미확인</caption>
 <thead><tr>${['서비스','앱 평점','평가 수','다운로드',appMode?'앱 지수':'지수'].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead>
 <tbody>${rows.map(x=>`<tr><th scope="row"><a href="${href('webhard/'+x.id+'/')}">${x.name}</a></th>
 <td class="hb-app-rating"><span aria-hidden="true">★</span> ${rating(x.metrics.rating)}</td>
 <td>${fmt(x.metrics.ratingCount)}</td><td>${downloads(x.metrics.downloads)}</td><td>${x.score==null?'–':x.score.toFixed(1)}</td></tr>`).join('')}</tbody></table></section>`;
 fs.appendFileSync(out+'/assets/harbor.css','\n'+rows.filter(x=>x.score!=null).map(x=>`.hb-bar-${x.id}{width:${x.score}%}`).join('\n'));
-const chart=`<section class="hb-panel">${head('종합 지수 비교',`${basis} · 100점`)}
+const chart=`<section class="hb-panel" id="index">${head('종합 지수 비교',`${basis} · 100점`)}
 ${rows.map(x=>`<div class="hb-chartrow"><span>${x.name}</span><div class="hb-track" role="img" aria-label="${x.name} 지수 ${x.score?.toFixed(1)||'미확인'}점">${x.score==null?'':
  `<div class="hb-fill hb-bar-${x.id}"></div>`}</div><span>${x.score==null?'–':x.score.toFixed(1)}</span></div>`).join('')}
 <p class="hb-date">${metricNote}</p></section>`;
@@ -136,9 +136,10 @@ const signupGuide=`<section class="hb-panel" id="signup-guide">${head('신규가
 <p class="hb-note">포인트는 현금 가치와 다릅니다. 숫자보다 쓸 수 있는 콘텐츠와 유효기간을 먼저 보세요.</p></section>`;
 const title=`P2P사이트 순위 TOP 10 (${data.updated.slice(0,4)}년 ${Number(data.updated.slice(5,7))}월) | 최신 웹하드 추천·이용 환경 비교`;
 page('',title,hero('P2P사이트·웹하드 순위',`${rows.length}곳의 이용 환경·앱 지표·가입 혜택을 한곳에서 비교하세요.`)+
-`<div class="hb-grid"><div><section class="hb-section"><div class="hb-topline"><h2>웹하드 TOP 10</h2>
+`<nav class="hb-tabs" aria-label="홈 바로가기"><div class="hb-tabs-inner">${[['top10','웹하드 TOP 10'],['index','종합 지수 비교'],['compare','한눈에 비교하기'],['benefits','가입 혜택과 이벤트 비교'],['signup-guide','신규가입 이벤트, 받기 전 확인'],['faq','자주 묻는 질문']].map(([id,t])=>`<a href="#${id}">${t}</a>`).join('')}</div></nav>
+<div class="hb-grid"><div><section class="hb-section" id="top10"><div class="hb-topline"><h2>웹하드 TOP 10</h2>
 <span>전체 ${rows.length}곳 비교</span></div>${rows.map(card).join('')}</section>${chart}${comparison}${benefitsTable}${signupGuide}
-<section class="hb-panel">${head('자주 묻는 질문')}${faqs(faq)}</section></div><aside>
+<section class="hb-panel" id="faq">${head('자주 묻는 질문')}${faqs(faq)}</section></div><aside>
 <section class="hb-panel hb-featured"><h3>가입 혜택이 큰 서비스</h3>
 ${topSignups(benefitsData,rows,today).map(x=>`<div class="hb-featured-item">
 <div class="hb-featured-info"><a class="hb-sideitem" href="${href('webhard/'+x.id+'/')}">${esc(x.name)}<small>
@@ -146,7 +147,7 @@ ${topSignups(benefitsData,rows,today).map(x=>`<div class="hb-featured-item">
 <p class="hb-date">등록 포인트순 · 현재 지급 조건은 공식 사이트에서 확인하세요.</p>
 </section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">지급 조건과 포인트 사용 범위부터 확인하세요.</p>
 <a class="hb-button" href="${href('#benefits')}">신규가입 이벤트 확인</a></section>
-</aside></div>`,faq,[{'@context':'https://schema.org','@type':'ItemList',name:'웹하드 비교 목록',
+</aside></div><script src="${href('assets/harbor-nav.js')}" defer></script>`,faq,[{'@context':'https://schema.org','@type':'ItemList',name:'웹하드 비교 목록',
  itemListElement:rows.map(x=>({'@type':'ListItem',position:x.rank,name:x.name,url:href('webhard/'+x.id+'/')}))}]);
 for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x).note],['지표가 비어 있는 이유는 무엇인가요?','확인된 수치만 표시하므로 미수집 값은 –로 남깁니다.'],
  ['카드 별점은 무엇인가요?','목록 순서를 표현한 편집 별점입니다. 앱 이용자 평점이 아닙니다.']];
