@@ -415,3 +415,6 @@ color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin
 .hb-featured .hb-button:hover,.hb-button-sub:hover{background:#e8ebf0;filter:none;box-shadow:none}
 .hb-featured .hb-button,.hb-button-sub{background:#e9ecf1;border:1px solid #cfd5df;color:#1f2a40!important;box-shadow:0 1px 2px #1822390f}
 .hb-featured .hb-button:hover,.hb-button-sub:hover{background:#dde2e9;border-color:#bcc4d1}
+/* rank 4+ buttons: gray 600-700 */
+#top10 .hb-card:nth-of-type(n+4) .hb-button{background:#4b5563;box-shadow:none}
+#top10 .hb-card:nth-of-type(n+4) .hb-button:hover{background:#374151;filter:none}
