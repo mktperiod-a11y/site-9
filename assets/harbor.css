@@ -410,3 +410,6 @@ color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin
 /* softer side buttons */
 .hb-featured .hb-button{background:var(--pale);color:var(--key)!important;box-shadow:none;border:1px solid #d3dffb}
 .hb-featured .hb-button:hover{background:#e1e9ff;filter:none;box-shadow:none}
+/* secondary buttons: gray */
+.hb-featured .hb-button,.hb-button-sub{background:#f2f4f7;color:var(--ink)!important;border:1px solid #e1e5ec;box-shadow:none}
+.hb-featured .hb-button:hover,.hb-button-sub:hover{background:#e8ebf0;filter:none;box-shadow:none}

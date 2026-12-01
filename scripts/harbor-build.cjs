@@ -146,7 +146,7 @@ ${topSignups(benefitsData,rows,today).map(x=>`<div class="hb-featured-item">
 <strong class="hb-featured-rating">${esc(x.benefit.text.replace(/^가입\s*/,''))}</strong></small></a></div>${go(x)}</div>`).join('')}
 <p class="hb-date">등록 포인트순 · 현재 지급 조건은 공식 사이트에서 확인하세요.</p>
 </section><section class="hb-panel"><h3>처음 이용한다면</h3><p class="hb-sub">지급 조건과 포인트 사용 범위부터 확인하세요.</p>
-<a class="hb-button" href="${href('#benefits')}">신규가입 이벤트 확인</a></section>
+<a class="hb-button hb-button-sub" href="${href('#benefits')}">신규가입 이벤트 확인</a></section>
 </aside></div><script src="${href('assets/harbor-nav.js')}" defer></script>`,faq,[{'@context':'https://schema.org','@type':'ItemList',name:'웹하드 비교 목록',
  itemListElement:rows.map(x=>({'@type':'ListItem',position:x.rank,name:x.name,url:href('webhard/'+x.id+'/')}))}]);
 for(const x of rows){const q=[['맥에서도 이용할 수 있나요?',envFor(x).note],['지표가 비어 있는 이유는 무엇인가요?','확인된 수치만 표시하므로 미수집 값은 –로 남깁니다.'],
