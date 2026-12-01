@@ -413,3 +413,5 @@ color:var(--muted);white-space:nowrap;border-bottom:2px solid transparent;margin
 /* secondary buttons: gray */
 .hb-featured .hb-button,.hb-button-sub{background:#f2f4f7;color:var(--ink)!important;border:1px solid #e1e5ec;box-shadow:none}
 .hb-featured .hb-button:hover,.hb-button-sub:hover{background:#e8ebf0;filter:none;box-shadow:none}
+.hb-featured .hb-button,.hb-button-sub{background:#e9ecf1;border:1px solid #cfd5df;color:#1f2a40!important;box-shadow:0 1px 2px #1822390f}
+.hb-featured .hb-button:hover,.hb-button-sub:hover{background:#dde2e9;border-color:#bcc4d1}
