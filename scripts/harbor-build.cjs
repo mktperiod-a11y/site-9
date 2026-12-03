@@ -89,7 +89,7 @@ function page(p,title,body,items=[],extra=[]){
 <meta name="referrer" content="no-referrer"><title>${esc(title)}</title>
 <meta name="description" content="웹하드 10곳의 이용 환경과 공개 지표를 비교하고 이용 조건을 확인하세요.">
 <link rel="canonical" href="${href(canonical)}"><meta property="og:title" content="${esc(title)}">
-<meta property="og:image" content="${href('assets/harbor-og.png')}"><meta property="og:type" content="website">
+<meta property="og:image" content="${logoHref({logo:'assets/harbor-og.png'})}"><meta property="og:type" content="website">
 <link rel="icon" href="${href('assets/harbor-icon.svg')}" type="image/svg+xml">
 <link rel="icon" href="${href('assets/harbor-icon.ico')}">
 <link rel="apple-touch-icon" href="${href('assets/harbor-icon-192.png')}">
